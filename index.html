@@ -406,6 +406,20 @@
   .selpill,.datepill{background-color:#fff;border:0;border-bottom:1px solid var(--ink);border-radius:0;height:40px;padding-left:2px;font-size:13.5px;color:var(--ink)}
   .selpill[data-on="true"],.datepill[data-on="true"]{background-color:var(--ink);color:#fff;padding-left:10px}
   .x-btn{border:1px solid var(--ink);border-radius:0;background:#fff;width:40px;height:40px}
+  /* date box: Safari draws its own taller, centred box unless this is switched off */
+  .datewrap{position:relative;flex:1 1 50%;min-width:0;display:flex}
+  .filters .selpill{flex:1 1 50%;width:auto}
+  .datepill{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%;min-width:0;height:40px;min-height:40px;margin:0;
+    line-height:40px;padding-top:0;padding-bottom:0;padding-right:28px;display:block;text-align:left;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='11' height='7'><path d='M1 1l4.5 4.5L10 1' stroke='%236B7183' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>");
+    background-repeat:no-repeat;background-position:right 11px center}
+  .datepill::-webkit-date-and-time-value{text-align:left;margin:0;min-height:0;line-height:40px}
+  .datepill::-webkit-datetime-edit{padding:0}
+  .datepill::-webkit-calendar-picker-indicator{opacity:0;position:absolute;inset:0;width:auto;height:auto;cursor:pointer}
+  .datepill:invalid{color:transparent}
+  .date-ph{position:absolute;left:2px;top:0;bottom:1px;display:flex;align-items:center;line-height:1;font-size:13.5px;color:var(--ink);pointer-events:none}
+  .datepill:valid + .date-ph{display:none}
+  .selpill[data-on="true"],.datepill[data-on="true"]{background-image:none}
   .list-label{font-size:12px;color:var(--ink-soft);font-weight:500;margin:12px 0 2px}
   .tbl td{border-bottom:1px solid var(--rule-soft);padding:11px 6px 11px 0}
   .amt{font-weight:600;font-size:15px}
@@ -572,8 +586,9 @@
   #planView .amt .sub{font:400 11.5px 'Inter',sans-serif}
   #planView .hint{color:var(--pp-soft)}
   .pl-paid{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px;font-size:12.5px;color:var(--pp-soft)}
-  .pl-paid span{border:1px solid var(--pp-line);padding:6px 10px;background:rgba(255,255,255,.35)}
+  .pl-paid > span{border:1px solid var(--pp-line);padding:6px 10px;background:rgba(255,255,255,.35)}
   .pl-paid b{color:var(--pp-ink);font-family:'Outfit','Inter',sans-serif}
+  .pl-paid .grey{margin-left:5px}
   .pl-add{background:#1C2A4A!important}
   /* the plan sheets share the paper */
   .pp-sheet{background:#F3EEE1!important;border-top:6px double rgba(28,42,74,.3)!important}
@@ -662,7 +677,7 @@
     </div>
     <div class="filters">
       <select class="selpill" id="catFilter" aria-label="Filter by category"></select>
-      <input type="date" id="dateInput" class="datepill" aria-label="Filter by date">
+      <label class="datewrap"><input type="date" id="dateInput" class="datepill" aria-label="Filter by date" required><span class="date-ph" aria-hidden="true">Date</span></label>
       <button class="x-btn" id="clearFilters" hidden aria-label="Clear filters">✕</button>
     </div>
     <div id="listWrap"></div>
@@ -796,7 +811,7 @@
       <div class="amount-wrap"><span class="sym" id="plBudSym">$</span><input class="amount-in num" id="plBudget" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
       <div class="curtog" id="plBudTog"></div>
     </div>
-    <div class="conv" id="plBudConv">Optional. You can change it any time.</div></div>
+    <div class="conv" id="plBudConv">Optional. For your share only; you can change it any time.</div></div>
   <div class="field"><label for="plPerson">Travelling with</label>
     <div class="topup-row"><input class="dt" id="plPerson" placeholder="Add a name" autocomplete="off" maxlength="24" enterkeyhint="done">
       <button class="topup-add" id="plPersonAdd" type="button">Add</button></div>
@@ -817,7 +832,8 @@
       <div class="curtog" id="pxTog"></div>
     </div>
     <div class="conv" id="pxConv"></div></div>
-  <div class="field"><label>Category</label><div class="chips" id="pxCats"></div></div>
+  <div class="field"><label>Category</label><div class="chips" id="pxCats"></div>
+    <input class="txt" id="pxNewCat" placeholder="Name this category" hidden autocomplete="off" maxlength="24" style="margin-top:8px"></div>
   <div class="field"><label>Paid by</label><div class="modes four" id="pxPaid"></div></div>
   <div class="field"><label>Split with</label>
     <div class="chips" id="pxSplit"></div>
@@ -928,6 +944,7 @@ function loadFrom(raw){
       incomes: (p.incomes && typeof p.incomes === 'object') ? p.incomes : {},
       topups: Array.isArray(p.topups) ? p.topups : [],
       plans: Array.isArray(p.plans) ? p.plans : [],
+      planCats: Array.isArray(p.planCats) ? p.planCats : [],
       lastBackup: p.lastBackup || 0
     };
   } catch(e){ return null; }
@@ -956,6 +973,8 @@ function mergeInto(target, incoming){
     const seenE = new Set((mine.expenses || []).map(e => e.id));
     (pl.expenses || []).forEach(e => { if (e && e.id && !seenE.has(e.id)){ (mine.expenses = mine.expenses || []).push(e); changed = true; } });
   });
+  target.planCats = target.planCats || [];
+  (incoming.planCats || []).forEach(c => { if (c && !target.planCats.includes(c)){ target.planCats.push(c); changed = true; } });
   target.topups = target.topups || [];
   const tseen = new Set(target.topups.map(t => t.id));
   (incoming.topups || []).forEach(t => { if (t && t.id && !tseen.has(t.id)){ target.topups.push(t); changed = true; } });
@@ -2464,8 +2483,12 @@ document.getElementById('deleteBtn').onclick = () => {
    Every expense remembers its own currency and the rate it was entered at,
    so totals are always shown in the trip's currency and in rupees.
    ===================================================================== */
-const PLAN_CATS = ['Commute', 'Stay', 'Food', 'Shopping', 'Miscellaneous'];
-const PLAN_CAT_COL = { Commute:'#2F5DA8', Stay:'#6B3FA0', Food:'#B5462B', Shopping:'#A8326E', Miscellaneous:'#6E6A5E' };
+const PLAN_CATS = ['Commute', 'Stay', 'Food', 'Tickets', 'Shopping', 'Miscellaneous'];
+const PLAN_CAT_COL = { Commute:'#2F5DA8', Stay:'#6B3FA0', Food:'#B5462B', Tickets:'#1E6E78', Shopping:'#A8326E', Miscellaneous:'#6E6A5E' };
+const PLAN_EXTRA_INKS = ['#C0782A', '#7A4E2D', '#4B5BA6', '#8C3B5E', '#5E7A1E', '#9A5B13'];
+// categories you add on the Plan page are kept for every trip
+const planCats = () => PLAN_CATS.concat((db.planCats || []).filter(c => !PLAN_CATS.includes(c)));
+const planCatCol = (c) => PLAN_CAT_COL[c] || PLAN_EXTRA_INKS[hashStr(c) % PLAN_EXTRA_INKS.length];
 const PLAN_PAID = ['Niyo', 'Scapia', 'CC', 'Cash'];
 const STAMP_INKS = ['#B23A2E', '#1F4E8C', '#2E6B4A', '#6B3FA0', '#9A5B13', '#1E6E78'];
 
@@ -2687,7 +2710,7 @@ function renderPassport(box){
     <div class="pp-page">
       <div class="pp-top"><span>Visas</span><span>Page ${String(list.length + 1).padStart(2,'0')}</span></div>
       <h2 class="pp-title">Your travels</h2>
-      <p class="pp-lede">Each trip is a stamp, with its own budget, people and currency. Tap one to open it, hold to remove it.</p>
+      <p class="pp-lede">Each trip is a stamp with its own currency and your budget. Only your share is counted. Tap one to open it, hold to remove it.</p>
       <div class="pp-stamps">
         ${list.map((pl, i) => {
           const h = hashStr(pl.id), rot = ((h % 13) - 6) * 1.1;
@@ -2703,12 +2726,11 @@ function renderPassport(box){
         <div class="pp-slot"><button class="pp-blank" id="plNewBtn"><span>+</span>New stamp</button></div>
       </div>
       ${list.length ? (() => {
-        const tot = list.reduce((a, pl) => { const m = sumBoth(pl, pl.expenses || [], shareFrac), g = sumBoth(pl, pl.expenses || [], () => 1);
-          a.mine += m.inr; a.group += g.inr; a.n += (pl.expenses || []).length; return a; }, { mine: 0, group: 0, n: 0 });
+        const tot = list.reduce((a, pl) => { a.mine += sumBoth(pl, pl.expenses || [], shareFrac).inr; a.n += (pl.expenses || []).length; return a; }, { mine: 0, n: 0 });
         return `<div class="pp-total">
           <span class="pp-lbl">Across all trips</span>
           <div class="pp-total-amt">${fmtCur(Math.round(tot.mine), 'INR')}</div>
-          <div class="pp-total-sub">Your share over ${list.length} trip${list.length === 1 ? '' : 's'} and ${tot.n} expense${tot.n === 1 ? '' : 's'}${tot.group > tot.mine + 0.5 ? ` · ${fmtCur(Math.round(tot.group), 'INR')} paid in all` : ''}</div>
+          <div class="pp-total-sub">Your share over ${list.length} trip${list.length === 1 ? '' : 's'} and ${tot.n} expense${tot.n === 1 ? '' : 's'}</div>
           <div class="pp-total-rows">${list.map(pl => { const m = sumBoth(pl, pl.expenses || [], shareFrac).inr;
             return `<span><i style="background:${pl.ink || STAMP_INKS[hashStr(pl.id) % STAMP_INKS.length]}"></i>${esc(pl.name)}<b>${fmtCur(Math.round(m), 'INR')}</b></span>`; }).join('')}</div>
         </div>`; })() : ''}
@@ -2730,7 +2752,7 @@ function renderPassport(box){
 function renderVisa(box, p){
   const xs = [...(p.expenses || [])].sort((a,b) => b.ts - a.ts);
   const cur = planCur(p), foreign = cur !== 'INR';
-  const mine = sumBoth(p, xs, shareFrac), group = sumBoth(p, xs, () => 1), bud = budgetBoth(p);
+  const mine = sumBoth(p, xs, shareFrac), bud = budgetBoth(p);
   const left = { inr: bud.inr - mine.inr, loc: bud.loc - mine.loc };
   const byCat = {}, byPaid = {};
   xs.forEach(x => {
@@ -2738,7 +2760,7 @@ function renderVisa(box, p){
     byCat[x.category] = byCat[x.category] || { inr: 0, loc: 0 };
     byCat[x.category].inr += xInINR(x, p) * k; byCat[x.category].loc += xInLocal(x, p) * k;
     byPaid[x.paidBy] = byPaid[x.paidBy] || { inr: 0, loc: 0 };
-    byPaid[x.paidBy].inr += xInINR(x, p); byPaid[x.paidBy].loc += xInLocal(x, p);
+    byPaid[x.paidBy].inr += xInINR(x, p) * k; byPaid[x.paidBy].loc += xInLocal(x, p) * k;
   });
   const cats = Object.entries(byCat).sort((a,b) => b[1].inr - a[1].inr), mx = cats.length ? cats[0][1].inr : 1;
   const people = p.contributors || [];
@@ -2762,11 +2784,10 @@ function renderVisa(box, p){
       ${p.budget ? `<div class="visa-bud">of ${both(p, bud)} · <b class="${left.inr < 0 ? 'over' : ''}">${left.inr >= 0 ? fmtCur(foreign ? left.loc : left.inr, cur) + ' left' : fmtCur(foreign ? -left.loc : -left.inr, cur) + ' over'}</b></div>
         <div class="gauge pl-g${mine.inr > bud.inr ? ' over' : ''}"><i class="g-fill" style="width:${Math.min(mine.inr / scale * 100, 100)}%"></i><i class="g-cap" style="left:${bud.inr / scale * 100}%"></i></div>`
         : `<button class="pp-link" id="plSetBud">Set a budget</button>`}
-      ${group.inr > mine.inr + 0.5 ? `<div class="visa-meta">Group spent ${both(p, group)} · your share is ${Math.round(mine.inr / group.inr * 100)}%</div>` : ''}
     </div>
     ${cats.length ? `<div class="visa-sec"><h3>Where your share went</h3>
-      ${cats.map(([c, v]) => `<div class="vrow"><span class="vrow-top"><span class="rk-name"><i style="background:${PLAN_CAT_COL[c] || '#6E6A5E'}"></i>${esc(c)}</span><b>${both(p, v)}</b></span>
-        <span class="rk-bar"><i style="width:${(v.inr / mx * 100).toFixed(1)}%;background:${PLAN_CAT_COL[c] || '#6E6A5E'}"></i></span></div>`).join('')}
+      ${cats.map(([c, v]) => `<div class="vrow"><span class="vrow-top"><span class="rk-name"><i style="background:${planCatCol(c)}"></i>${esc(c)}</span><b>${both(p, v)}</b></span>
+        <span class="rk-bar"><i style="width:${(v.inr / mx * 100).toFixed(1)}%;background:${planCatCol(c)}"></i></span></div>`).join('')}
       <div class="pl-paid">${Object.entries(byPaid).sort((a,b) => b[1].inr - a[1].inr).map(([k, v]) => `<span>${esc(k)} <b>${both(p, v)}</b></span>`).join('')}</div>
     </div>` : ''}
     <div class="visa-sec"><h3>Expenses</h3>
@@ -2775,8 +2796,8 @@ function renderVisa(box, p){
         const other = foreign ? (xc === 'INR' ? fmtCur(xInLocal(x, p) * k, cur) : fmtCur(xInINR(x, p) * k, 'INR')) : '';
         return `<tr data-x="${x.id}">
           <td class="num">${fmtDate(x.ts)}<span class="sub">${fmtTime(x.ts)}</span></td>
-          <td><div class="cat-cell"><i class="dot" style="background:${PLAN_CAT_COL[x.category] || '#6E6A5E'}"></i>${esc(x.category)}</div>
-            <span class="sub">${esc(x.paidBy)}${x.note ? ' · ' + esc(x.note) : ''}${n ? ` · <span class="ktag">${fmtCur(x.amount, xc)} split ${n + 1} ways</span>` : ''}</span></td>
+          <td><div class="cat-cell"><i class="dot" style="background:${planCatCol(x.category)}"></i>${esc(x.category)}</div>
+            <span class="sub">${esc(x.paidBy)}${x.note ? ' · ' + esc(x.note) : ''}${n ? ` · <span class="ktag">split ${n + 1} ways</span>` : ''}</span></td>
           <td class="amt num">${fmtCur(x.amount * k, xc)}${other ? `<span class="sub grey">${other}</span>` : ''}</td></tr>`; }).join('')}</tbody></table>`
         : `<p class="hint">No expenses yet. Add the first one below.</p>`}
     </div>
@@ -2926,8 +2947,14 @@ document.getElementById('plDelete').onclick = () => {
 let pxPlan = null, pxEditing = null, pxCat = null, pxPaid = null, pxSplit = [], pxCur = 'INR';
 function pxDraw(){
   const p = planById(pxPlan), people = p.contributors || [];
-  document.getElementById('pxCats').innerHTML = PLAN_CATS.map(c =>
-    `<button type="button" class="chip" data-c="${c}" aria-pressed="${pxCat === c}"><i class="dot" style="background:${pxCat === c ? '#fff' : PLAN_CAT_COL[c]};margin-top:0"></i>${c}</button>`).join('');
+  const cats = planCats();
+  if (pxCat && pxCat !== '__other' && !cats.includes(pxCat)) cats.push(pxCat);   // an old category stays pickable when editing
+  document.getElementById('pxCats').innerHTML = cats.map(c =>
+    `<button type="button" class="chip" data-c="${esc(c)}" aria-pressed="${pxCat === c}"><i class="dot" style="background:${pxCat === c ? '#fff' : planCatCol(c)};margin-top:0"></i>${esc(c)}</button>`).join('')
+    + `<button type="button" class="chip" data-c="__other" aria-pressed="${pxCat === '__other'}">+ Other</button>`;
+  const nc = document.getElementById('pxNewCat'), wasHidden = nc.hidden;
+  nc.hidden = pxCat !== '__other';
+  if (!nc.hidden && wasHidden){ nc.value = ''; nc.focus(); }
   document.getElementById('pxPaid').innerHTML = PLAN_PAID.map(m =>
     `<button type="button" class="mode" data-m="${m}" aria-pressed="${pxPaid === m}">${m}</button>`).join('');
   document.getElementById('pxSplit').innerHTML = people.length
@@ -2987,10 +3014,18 @@ document.getElementById('pxSave').onclick = () => {
   const amount = evalExpr(document.getElementById('pxAmt').value);
   if (amount === null || amount <= 0){ err.textContent = 'Enter an amount greater than zero.'; return; }
   if (!pxCat){ err.textContent = 'Pick a category.'; return; }
+  let cat = pxCat;
+  if (cat === '__other'){
+    const name = document.getElementById('pxNewCat').value.trim().replace(/\s+/g, ' ');
+    if (!name){ err.textContent = 'Name the new category.'; return; }
+    const hit = planCats().find(c => c.toLowerCase() === name.toLowerCase());
+    cat = hit || name;
+    if (!hit){ db.planCats = db.planCats || []; db.planCats.push(cat); }
+  }
   if (!pxPaid){ err.textContent = 'Choose what you paid with.'; return; }
   const w = document.getElementById('pxWhen').value;
   const prev = pxEditing ? p.expenses.find(x => x.id === pxEditing) : null;
-  const rec = { amount, cur: pxCur, rate: prev && prev.rate ? prev.rate : planRate(p), category: pxCat, paidBy: pxPaid,
+  const rec = { amount, cur: pxCur, rate: prev && prev.rate ? prev.rate : planRate(p), category: cat, paidBy: pxPaid,
                 splitWith: [...pxSplit], ts: w ? new Date(w).getTime() : Date.now(),
                 note: document.getElementById('pxNote').value.trim(), updatedAt: Date.now() };
   p.expenses = p.expenses || [];
