@@ -331,126 +331,163 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
-  /* ===== Redesign layer =====
-     VOICE  calm, precise money tool; the budget answer first
-     IDEA   a fuel gauge: what's in the tank this month
-     PICTURE navy band with the spend gauge; everything else on white cards
-     COLOUR navy #0E1A2E band, cool grey page, zone green/amber/red as the only colours that mean something
-     TYPE   Outfit for numbers and titles, Inter for text */
-  :root{--paper:#EEF1F5;--card:#FFFFFF;--ink:#0E1A2E;--ink-soft:#5F6B7D;--rule:#E1E6EE;--rule-soft:#EDF0F5;
-    --navy:#0E1A2E;--navy-2:#18263E;--z-green:#2BD283;--z-amber:#F7B23B;--z-red:#FF6A5C;--radius:16px}
-  body{background:var(--paper);font-family:'Inter',-apple-system,system-ui,sans-serif}
-  .wordmark,.dc-amt,.yh-amt,.ysec h2,.sheet h3,.amount-in,.amount-wrap .sym,.mh-amt,.ptitle,.ystat b{font-family:'Outfit','Inter',sans-serif}
+  /* ===== Paper ledger =====
+     VOICE  a well-set bank statement: quiet, exact, fast to scan
+     IDEA   ruled ledger paper; the budget drawn as a ruler
+     PICTURE the spent figure set large over a ruled gauge
+     COLOUR black ink on white; the zone (green, amber, red) is the only colour that means anything
+     TYPE   Outfit for figures and titles, Inter for text; square corners, hairline rules */
+  :root{--paper:#FFFFFF;--card:#FFFFFF;--ink:#111111;--ink-soft:#5C5C5C;--rule:#111111;--rule-soft:#E6E6E6;--fill:#F4F4F2;
+    --z-green:#11804A;--z-amber:#B26F00;--z-red:#C62F22;--radius:0px}
+  body{background:#fff;color:var(--ink);font-family:'Inter',-apple-system,system-ui,sans-serif}
+  .wordmark,.dc-amt,.yh-amt,.ysec h2,.sheet h3,.amount-in,.amount-wrap .sym,.mh-amt,.ptitle,.ystat b,.rk-top b,.amt,.r-right b,.en-amt{font-family:'Outfit','Inter',sans-serif}
 
-  header,body.year header{background:var(--navy);border-bottom:0;color:#fff;padding-bottom:14px}
-  .wordmark{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:600;letter-spacing:-.01em;color:#fff}
-  .logo{width:28px;height:28px;border-radius:8px;background:#fff;flex:none}
-  .period-btn,body.year .period-btn{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);color:#fff;font-weight:500}
-  .tabs,body.year .tabs{background:rgba(255,255,255,.07);border-radius:14px}
-  .tab-thumb,body.year .tab-thumb{background:#fff;border-radius:11px;box-shadow:none}
-  .tabs button,body.year .tabs button{color:rgba(255,255,255,.6)}
-  .tabs button[aria-pressed="true"],body.year .tabs button[aria-pressed="true"]{color:var(--navy)}
+  header,body.year header{background:#fff;color:var(--ink);border-bottom:0;padding-bottom:12px}
+  .wordmark,body.year .wordmark{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:600;color:var(--ink)}
+  .logo{width:28px;height:28px;border-radius:0;flex:none;border:1px solid var(--ink)}
+  .period-btn,body.year .period-btn{background:#fff;border:1px solid var(--ink);color:var(--ink);border-radius:0;font-weight:500}
+  .tabs,body.year .tabs{background:#fff;border:1px solid var(--ink);border-radius:0;padding:0;margin-top:14px}
+  .tab-thumb,body.year .tab-thumb{top:0;bottom:0;left:0;width:50%;background:var(--ink);border-radius:0;box-shadow:none}
+  .tabs button,body.year .tabs button{color:var(--ink);border-radius:0;padding:9px 6px}
+  .tabs button[aria-pressed="true"],body.year .tabs button[aria-pressed="true"]{color:#fff}
   .tabs button b{font-family:'Outfit',sans-serif;font-size:15px}
+  .tabs button span{opacity:.7}
 
-  main{padding:0 14px}
-  .mhero,.yhero{background:var(--navy);color:#fff;margin:0 -14px;padding:6px 20px 24px;border-radius:0 0 26px 26px}
-  .mh-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-  .mh-lbl{font-size:13px;color:rgba(255,255,255,.62)}
-  .mh-pct{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.1)}
-  .mh-amt{font-size:clamp(40px,12vw,50px);font-weight:600;letter-spacing:-.025em;line-height:1.05;margin-top:6px}
-  .mh-sub{font-size:14px;color:rgba(255,255,255,.66);margin-top:4px}
-  .mh-sub b{color:#fff;font-weight:600}
-  .gauge{position:relative;height:12px;border-radius:7px;background:rgba(255,255,255,.1);margin-top:20px}
-  .g-fill{position:absolute;inset:0 auto 0 0;border-radius:7px;background:var(--z-green);transition:width .5s cubic-bezier(.2,.8,.25,1)}
-  .z-mid .g-fill{background:var(--z-amber)} .z-high .g-fill{background:var(--z-red)}
-  .g-safe,.g-cap{position:absolute;top:-5px;bottom:-5px;width:2px;border-radius:1px;background:rgba(255,255,255,.7);transform:translateX(-1px)}
+  main{padding:0 18px}
+  section{border-bottom:0}
+  .mhero,.yhero{background:#fff;color:var(--ink);margin:0;padding:6px 0 22px;border-bottom:1.5px solid var(--ink);border-radius:0}
+  .mh-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .mh-lbl{font-size:13px;color:var(--ink-soft)}
+  .mh-pct{font-size:12px;font-weight:600;padding:3px 9px;border:1.5px solid currentColor;border-radius:0}
+  .z-low .mh-pct{color:var(--z-green)} .z-mid .mh-pct{color:var(--z-amber)} .z-high .mh-pct{color:var(--z-red)}
+  .mh-amt{font-size:clamp(44px,13vw,56px);font-weight:600;letter-spacing:-.025em;line-height:1.02;margin-top:8px}
+  .mh-sub{font-size:14px;color:#444;margin-top:4px}
+  .mh-sub b{color:var(--ink);font-weight:600}
+  .gauge{position:relative;height:14px;border:1px solid var(--ink);border-radius:0;background:#fff;margin-top:20px}
+  .g-fill{position:absolute;inset:0 auto 0 0;border-radius:0;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 5px);transition:width .5s cubic-bezier(.2,.8,.25,1)}
+  .g-safe,.g-cap{position:absolute;top:-6px;bottom:-6px;width:3px;transform:translateX(-1.5px);background:var(--z-amber)}
   .g-cap{background:var(--z-red)}
-  .g-legend{display:flex;justify-content:space-between;margin-top:9px;font-size:11.5px;color:rgba(255,255,255,.55)}
+  .g-legend{display:flex;justify-content:space-between;margin-top:8px;font-size:11.5px;color:var(--ink-soft)}
   .g-legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
-  .g-legend i{width:2px;height:11px;border-radius:1px;background:rgba(255,255,255,.7)}
-  .g-legend i.lg-cap{background:var(--z-red)}
-  .meter-top{flex-wrap:wrap}
-  .mhero .zoneline{margin-top:14px;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.45;font-weight:500;background:rgba(43,210,131,.13);color:#7FF0B8}
-  .mhero.z-mid .zoneline{background:rgba(247,178,59,.14);color:#FFD27E}
-  .mhero.z-high .zoneline{background:rgba(255,106,92,.15);color:#FFA79E}
+  .g-legend i{width:3px;height:11px;background:var(--z-amber)} .g-legend i.lg-cap{background:var(--z-red)}
+  .mhero .zoneline{margin-top:14px;padding:9px 12px;border-left:3px solid var(--z-green);border-radius:0;font-size:13px;line-height:1.45;font-weight:500;background:var(--fill);color:var(--ink)}
+  .mhero.z-mid .zoneline{border-left-color:var(--z-amber)} .mhero.z-high .zoneline{border-left-color:var(--z-red)}
   .mhero .zoneline:empty{display:none}
-  .mhero .meta{margin-top:12px;font-size:12.5px;color:rgba(255,255,255,.55)}
-  .mhero .ticker{color:rgba(255,255,255,.55)}
-  .mhero .subtotal{margin-top:6px;font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.6}
-  .mhero .subtotal b{color:#fff}
-  .mhero .subtotal .neg{color:#7FF0B8}
+  .mhero .meta,.mhero .subtotal{margin-top:10px;font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+  .mhero .subtotal b{color:var(--ink)} .neg,.mhero .subtotal .neg{color:var(--z-green)}
 
-  section.pcard,.ysec{background:var(--card);border-radius:20px;padding:18px 16px 12px;margin:14px 0 0;border:0;box-shadow:0 1px 2px rgba(14,26,46,.05)}
-  section.pcard + section.pcard{margin-top:12px}
-  .ptitle,.ysec h2{font-size:18px;font-weight:600;letter-spacing:-.01em;color:var(--ink);margin:0 0 12px;text-align:left}
-  .viz{text-align:center;padding-top:18px}
-  .viz .ptitle{margin-bottom:6px}
-  .total .dc-amt{font-weight:600}
-  .total.low .dc-amt,.total.mid .dc-amt,.total.high .dc-amt{color:var(--ink)}
-  .dc-lbl{color:var(--ink-soft)}
+  section.pcard,.ysec{background:#fff;border-radius:0;padding:20px 0 14px;margin:0;border:0;border-bottom:1px solid var(--rule-soft);box-shadow:none}
+  .ptitle,.ysec h2{font-size:19px;font-weight:600;letter-spacing:-.01em;color:var(--ink);margin:0 0 4px;text-align:left}
+  .viz{text-align:left;padding-top:20px}
+  #totalBox > .ptitle,#donutWrap{display:none!important}
 
-  .filters{gap:8px}
-  .selpill,.datepill,.x-btn{background-color:var(--paper);border:0;border-radius:12px;height:38px;font-size:13px}
-  .selpill[data-on="true"],.datepill[data-on="true"]{background-color:var(--navy)}
-  .list-label{font-size:12px;color:var(--ink-soft);font-weight:500}
-  .tbl td{border-bottom:1px solid var(--rule-soft)}
-  .amt{font-family:'Outfit',sans-serif;font-weight:600;font-size:15px}
-  .neg{color:#11935A}
-  .dot{width:9px;height:9px}
+  .rk-head{display:flex;justify-content:space-between;align-items:baseline}
+  .rk-all{font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+  .rk-sub{font-size:12.5px;color:var(--ink-soft);margin:2px 0 10px}
+  .rk{display:block;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--rule-soft);transition:opacity .2s}
+  .rk:last-child{border-bottom:0}
+  .rk.dim{opacity:.35}
+  .rk.on{background:var(--fill);margin:0 -10px;padding:10px;width:calc(100% + 20px)}
+  .rk-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .rk-name{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:500}
+  .rk-name i{width:9px;height:9px;flex:none}
+  .rk-top b{font-size:16px;font-weight:600}
+  .rk-bar{display:block;height:3px;background:var(--rule-soft);margin-top:7px}
+  .rk-bar i{display:block;height:100%;background:var(--ink)}
+  .rk-meta{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--ink-soft);margin-top:5px}
+  .rk-meta .up{color:var(--z-red);font-weight:600} .rk-meta .dn{color:var(--z-green);font-weight:600}
+
+  .search{display:flex;align-items:center;gap:8px;border:1px solid var(--ink);height:44px;padding:0 6px 0 12px;margin:12px 0 10px}
+  .s-ic{font-size:18px;color:var(--ink-soft);line-height:1}
+  .search input{flex:1;border:0;background:transparent;font-size:15px;height:100%;outline:none;-webkit-appearance:none}
+  .search input::-webkit-search-cancel-button{display:none}
+  #searchX{width:34px;height:34px;color:var(--ink-soft)}
+  .filters{gap:10px;margin-bottom:6px}
+  .selpill,.datepill{background-color:#fff;border:0;border-bottom:1px solid var(--ink);border-radius:0;height:40px;padding-left:2px;font-size:13.5px;color:var(--ink)}
+  .selpill[data-on="true"],.datepill[data-on="true"]{background-color:var(--ink);color:#fff;padding-left:10px}
+  .x-btn{border:1px solid var(--ink);border-radius:0;background:#fff;width:40px;height:40px}
+  .list-label{font-size:12px;color:var(--ink-soft);font-weight:500;margin:12px 0 2px}
+  .tbl td{border-bottom:1px solid var(--rule-soft);padding:11px 6px 11px 0}
+  .amt{font-weight:600;font-size:15px}
+  .dot{width:9px;height:9px;border-radius:0}
+  .morebtn{display:block;width:100%;height:46px;border:1px solid var(--ink);border-radius:0;background:#fff;font:500 14px 'Outfit','Inter',sans-serif;color:var(--ink);margin-top:12px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:background .15s}
+  .morebtn small{font-family:'Inter',sans-serif;font-weight:400;color:var(--ink-soft)}
+  .morebtn.held{background:var(--ink);color:#fff}
   .row{border-bottom:1px solid var(--rule-soft)}
-  .r-right b{font-family:'Outfit',sans-serif;font-weight:600;font-size:15px}
-  .g-count{background:var(--paper);border:0}
-  .panel{background:var(--paper);border-radius:14px;padding:4px 12px 8px;margin-bottom:12px}
-  .panel .tbl td{border-bottom-color:#E3E8EF}
+  .r-right b{font-weight:600;font-size:15px}
+  .g-count{background:#fff;border:1px solid var(--rule-soft);border-radius:0}
+  .panel{background:var(--fill);border-radius:0;padding:4px 12px 8px;margin-bottom:12px}
 
-  section.foot{padding:6px 16px;margin-bottom:14px}
+  section.foot{padding:8px 0 16px;margin:0;border-top:1.5px solid var(--ink);border-bottom:0}
   .set-row{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:start}
   .set-row:last-of-type{border-bottom:0}
-  .set-ic{width:40px;height:40px;border-radius:12px;background:var(--paper);display:grid;place-items:center;font-family:'Outfit',sans-serif;font-weight:600;font-size:17px;color:var(--ink)}
-  .set-ic-budget{background:#E5F7EE;color:#11935A}
+  .set-ic{width:40px;height:40px;border:1px solid var(--ink);display:grid;place-items:center;font-family:'Outfit',sans-serif;font-weight:600;font-size:17px;color:var(--ink)}
   .set-body b{display:block;font-size:14.5px;font-weight:600}
   .set-body span{font-size:13px;color:var(--ink-soft);line-height:1.5}
   .set-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .sbtn{height:36px;padding:0 14px;border-radius:10px;background:var(--paper);font-size:13px;font-weight:500;color:var(--ink)}
-  .sbtn-green{background:#E5F7EE;color:#11935A}
+  .sbtn{height:38px;padding:0 14px;border:1px solid var(--ink);border-radius:0;background:#fff;font-size:13px;font-weight:500;color:var(--ink)}
+  .sbtn-green{border-color:var(--z-green);color:var(--z-green)}
   #topupLinkWrap[hidden]{display:none}
-  .banner{border-radius:12px;margin-top:10px}
+  .banner{border-radius:0;margin-top:10px}
 
-  .add{left:50%;right:auto;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:0 24px 0 8px;height:56px;border-radius:999px;background:var(--navy);font-family:'Outfit',sans-serif;font-size:16px;font-weight:500;box-shadow:0 10px 28px rgba(14,26,46,.28)}
+  .add{left:50%;right:auto;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:0 22px 0 6px;height:54px;border-radius:0;background:var(--ink);color:#fff;font-family:'Outfit',sans-serif;font-size:16px;font-weight:500;box-shadow:0 8px 22px rgba(0,0,0,.22)}
   .add:active{transform:translateX(-50%) scale(.98)}
-  .add-plus{width:40px;height:40px;border-radius:50%;background:var(--z-green);color:var(--navy);display:grid;place-items:center;font-size:24px;font-weight:600;line-height:1}
+  .add-plus{width:42px;height:42px;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:24px;font-weight:600;line-height:1}
 
-  .sheet{background:#fff;border-radius:26px 26px 0 0}
-  .sheet h3{font-size:22px;font-weight:600;letter-spacing:-.01em}
-  .grab{background:#D5DBE4}
+  .sheet{background:#fff;border-radius:0;border-top:1.5px solid var(--ink)}
+  .sheet h3{font-size:22px;font-weight:600}
+  .grab{background:#BDBDBD;border-radius:0}
   .field > label{font-size:13px;color:var(--ink-soft)}
-  .amount-wrap{border-bottom:0;background:var(--paper);border-radius:16px;padding:6px 14px 4px}
-  .amount-in{font-size:34px;font-weight:600;padding:4px 0 6px}
-  .calckey{background:var(--paper);border:0;border-radius:12px;height:44px;font-family:'Outfit',sans-serif;font-size:18px}
-  .calckey.nav{font-size:14px}
-  .chip{background:var(--paper);border:0;height:38px;padding:0 13px;font-size:13.5px}
-  .chip[aria-pressed="true"]{background:var(--navy)}
-  .refund-chip{background:#E5F7EE;color:#11935A}
-  .refund-chip[aria-pressed="true"]{background:#11935A}
-  .mode,.otbtn{background:var(--paper);border:0;border-radius:12px;min-height:44px}
-  .mode[aria-pressed="true"],.otbtn[aria-pressed="true"]{background:var(--navy);color:#fff}
-  .seg2{background:var(--paper)}
-  .dt,.txt,.when-row,.months-in,.step{background:var(--paper);border:0;border-radius:12px}
-  .save,.edit{background:var(--navy);border-radius:14px;height:54px;font-family:'Outfit',sans-serif;font-size:16px;font-weight:500}
-  .del{border:0;background:#FDECEA;border-radius:14px}
-  .topup-add{background:#11935A;border-radius:12px}
+  .amount-wrap{border:0;border-bottom:1.5px solid var(--ink);background:#fff;border-radius:0;padding:4px 0}
+  .amount-in{font-size:36px;font-weight:600;padding:4px 0 6px}
+  .calckey{background:#fff;border:1px solid var(--rule-soft);border-radius:0;height:44px;font-family:'Outfit',sans-serif;font-size:18px}
+  .calckey:active,.calckey.held{background:var(--fill)}
+  .chip{background:#fff;border:1px solid #CFCFCF;border-radius:0;height:38px;padding:0 12px;font-size:13.5px}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .refund-chip{border-color:var(--z-green);color:var(--z-green)}
+  .refund-chip[aria-pressed="true"]{background:var(--z-green);border-color:var(--z-green)}
+  .mode,.otbtn{background:#fff;border:1px solid #CFCFCF;border-radius:0;min-height:44px}
+  .mode[aria-pressed="true"],.otbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .seg2{background:#fff;border:1px solid var(--ink);border-radius:0;padding:0;gap:0}
+  .kindbtn{border-radius:0}
+  .kindbtn[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
+  .ot-box{border-radius:0}
+  .dt,.txt,.when-row,.months-in,.step{background:#fff;border:1px solid #CFCFCF;border-radius:0}
+  .pencil{border-radius:0}
+  .save,.edit{background:var(--ink);border-radius:0;height:54px;font-family:'Outfit',sans-serif;font-size:16px;font-weight:500}
+  .del{border:1px solid var(--z-red);background:#fff;border-radius:0}
+  .topup-add{background:var(--z-green);border-radius:0}
+  .tu b{color:var(--z-green)}
 
-  .menu{border:0;border-radius:16px;box-shadow:0 16px 40px rgba(14,26,46,.22);color:var(--ink)}
-  .toast{background:var(--navy);border-radius:14px}
+  .menu{border:1px solid var(--ink);border-radius:0;box-shadow:0 12px 30px rgba(0,0,0,.18);color:var(--ink)}
+  .menu button{border-radius:0}
+  .menu button[aria-current="true"]{background:var(--fill)}
+  .toast{background:var(--ink);border-radius:0}
 
   .yhero{padding-top:8px}
-  .yh-amt{font-weight:600}
-  .ysec{padding:18px 16px 14px}
-  .ysec + .ysec{margin-top:12px}
+  .yh-lbl,.yh-sub{color:var(--ink-soft)}
+  .yh-amt{font-weight:600;font-size:clamp(40px,12vw,52px)}
+  .yh-amt .sym{opacity:.45}
+  .ystats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:18px;border:1px solid var(--ink)}
+  .ystat{border:0;border-left:1px solid var(--ink);padding:10px;text-align:left;background:#fff;color:var(--ink)}
+  .ystat:first-child{border-left:0}
+  .ystat b{font-size:18px;font-weight:600}
+  .ystat span{color:var(--ink-soft);font-size:11.5px}
+  .ystat.on{background:var(--ink);color:#fff}
+  .ystat.on span{color:rgba(255,255,255,.75)}
+  .meter-top{color:var(--ink-soft);flex-wrap:wrap} .meter-top b{color:var(--ink)}
+  .meter-track{background:#fff;border:1px solid var(--ink);border-radius:0;height:12px}
+  .meter-fill{border-radius:0;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 5px)!important}
+  .meter-safe{background:var(--z-amber)} .meter-cap{background:var(--z-red)}
+  .meter-legend{color:var(--ink-soft)}
+  .ysec{padding:20px 0 14px}
   .ysec .lede{color:var(--ink-soft)}
-  .card{background:var(--paper);border:0;border-radius:14px}
-  .ysel{background:var(--navy);border-radius:12px}
-  .ycat.on{background:#E9EEF6}
+  .card{background:#fff;border:1px solid var(--rule-soft);border-radius:0}
+  .ic{border-radius:0!important}
+  .ysel{background:var(--ink);border-radius:0}
+  .ycat{border-radius:0}
+  .ycat.on{background:var(--fill)}
+  .ycat-bar{border-radius:0;height:3px}
 </style>
 </head>
 <body>
@@ -495,11 +532,17 @@
         <div class="dc-lbl" id="centerLbl"></div>
       </div>
     </div>
+    <div id="rankWrap"></div>
     <div id="trendWrap" hidden></div>
   </section>
 
   <section class="pcard">
     <h2 class="ptitle">Entries</h2>
+    <div class="search">
+      <span class="s-ic" aria-hidden="true">⌕</span>
+      <input id="searchIn" type="search" placeholder="Search comments, categories, amounts" autocomplete="off" enterkeyhint="search">
+      <button id="searchX" hidden aria-label="Clear search">✕</button>
+    </div>
     <div class="filters">
       <select class="selpill" id="catFilter" aria-label="Filter by category"></select>
       <input type="date" id="dateInput" class="datepill" aria-label="Filter by date">
@@ -837,7 +880,10 @@ const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>
 
 let viewMode = 'month';
 let openCat = null;        // the one expanded category, or null
-let filterCat = null;      // category filter — the picker and the donut share it
+let filterCat = null;      // category filter — the picker and the ranked bars share it
+let rankAll = false;       // ranked bars: top 5, or every category
+let recentN = 5;           // how many recent entries are showing
+let searchQ = '';          // search box text
 let activeDate = null;
 let currentMonth = monthKey(new Date());
 let currentYear = String(new Date().getFullYear());
@@ -926,7 +972,8 @@ const resetText = (n) => n === 0 ? 'last day' : `${n} day${n === 1 ? '' : 's'} t
    YEAR — the analysis screen
    ===================================================================== */
 let ySelMonth = null;   // a tapped bar: everything below narrows to that month
-let ySelCat = null;     // a tapped category: its slice lights up in every bar
+let ySelCat = null;
+let yKind = null;       // 'reg' | 'ot' | 'avg' — a tapped figure in the year header     // a tapped category: its slice lights up in every bar
 const shortINR = v => v < 0 ? '−' + shortINR(-v) : v >= 100000 ? '₹' + (v/100000).toFixed(v >= 1000000 ? 0 : 1).replace(/\.0$/,'') + 'L'
                    : v >= 10000  ? '₹' + Math.round(v/1000) + 'k'
                    : v >= 1000   ? '₹' + (v/1000).toFixed(1).replace(/\.0$/,'') + 'k'
@@ -980,9 +1027,9 @@ function heroHTML(M){
     <div class="yh-amt"><span class="sym">₹</span>${money(Math.round(reg + ot))}</div>
     <div class="yh-sub">${span ? `${span} · ${M.past.length} month${M.past.length === 1 ? '' : 's'} tracked` : 'Nothing tracked yet'}${committed ? ` · ${inr(Math.round(committed))} already committed for later months` : ''}</div>
     <div class="ystats">
-      <div class="ystat"><b>${shortINR(reg)}</b><span>Regular</span></div>
-      <div class="ystat"><b>${shortINR(ot)}</b><span>One-time</span></div>
-      <div class="ystat"><b>${shortINR(avg)}</b><span>Avg month${M.complete.length ? '' : ' so far'}</span></div>
+      <button class="ystat${yKind === 'reg' ? ' on' : ''}" data-k="reg"><b>${shortINR(reg)}</b><span>Regular</span></button>
+      <button class="ystat${yKind === 'ot' ? ' on' : ''}" data-k="ot"><b>${shortINR(ot)}</b><span>One-time</span></button>
+      <button class="ystat${yKind === 'avg' ? ' on' : ''}" data-k="avg"><b>${shortINR(avg)}</b><span>Avg month${M.complete.length ? '' : ' so far'}</span></button>
     </div>
     ${cap ? `<div class="meter">
       <div class="meter-top"><span>Budget used · ${jName}${inProgress ? ` <span style="opacity:.6">(${mShort(M.nowIdx)} in progress)</span>` : ''}</span><span><b>${Math.round(used*100)}%</b> of ${inr(Math.round(cap))}</span></div>
@@ -1006,10 +1053,11 @@ function barsHTML(M){
   let g = `<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#E6E1D6"/>`;
   M.months.forEach(m => {
     const cx = L + slot * m.i + slot / 2, x = cx - bw / 2;
-    const tot = m.reg + m.ot;
+    const mReg = yKind === 'ot' ? 0 : m.reg, mOt = (yKind === 'reg' || yKind === 'avg') ? 0 : m.ot;
+    const tot = mReg + mOt;
     const picked = ySelMonth === m.i, dimMonth = ySelMonth !== null && !picked;
     const op = (m.future ? .38 : 1) * (dimMonth ? .28 : 1);
-    if (picked) g += `<rect x="${cx - slot/2 + 1}" y="${T - 18}" width="${slot - 2}" height="${H - T + 18 - B + 4}" rx="7" fill="#EEF2FC"/>`;
+    if (picked) g += `<rect x="${cx - slot/2 + 1}" y="${T - 18}" width="${slot - 2}" height="${H - T + 18 - B + 4}" rx="7" fill="#F4F4F2"/>`;
     if (ySelCat){
       const cv = catVal(m);
       if (cv > 0){
@@ -1018,31 +1066,38 @@ function barsHTML(M){
         g += `<text x="${cx}" y="${yc - 7}" text-anchor="middle" font-size="9" font-weight="${picked ? 700 : 600}" fill="${m.future || dimMonth ? '#A0A5B3' : '#1B1E2B'}">${shortINR(cv)}</text>`;
       } else if (!m.future) g += `<rect x="${x}" y="${H-B-2}" width="${bw}" height="2" rx="1" fill="#E6E1D6"/>`;
     } else if (tot > 0){
-      const over = !m.future && m.reg > m.cap;
-      const yReg = y(m.reg), yTot = y(tot);
+      const over = !m.future && m.reg > m.cap && yKind !== 'ot';
+      const yReg = y(mReg), yTot = y(tot);
       const fade = 1;
-      if (m.reg) g += `<rect x="${x}" y="${yReg}" width="${bw}" height="${H-B-yReg}" rx="3" fill="${over ? '#E8453C' : '#3B6FE0'}" opacity="${op * fade}"/>`;
-      if (m.ot)  g += `<rect x="${x}" y="${yTot}" width="${bw}" height="${Math.max(yReg - yTot - (m.reg ? 1.5 : 0), 1)}" rx="3" fill="#A9C1F5" opacity="${op * fade}"/>`;
+      if (mReg) g += `<rect x="${x}" y="${yReg}" width="${bw}" height="${H-B-yReg}" rx="0" fill="${over ? '#C62F22' : '#111111'}" opacity="${op * fade}"/>`;
+      if (mOt)  g += `<rect x="${x}" y="${yTot}" width="${bw}" height="${Math.max(yReg - yTot - (mReg ? 1.5 : 0), 1)}" rx="0" fill="#BDBDBD" opacity="${op * fade}"/>`;
       const label = shortINR(tot), labelY = yTot;
       if (label) g += `<text x="${cx}" y="${labelY - 7}" text-anchor="middle" font-size="9" font-weight="${picked ? 700 : 600}" fill="${m.future || dimMonth ? '#A0A5B3' : '#1B1E2B'}">${label}</text>`;
     } else if (!m.future){
       g += `<rect x="${x}" y="${H-B-2}" width="${bw}" height="2" rx="1" fill="#E6E1D6"/>`;
     }
-    if (!ySelCat && (m.n || !m.future)) g += `<line x1="${cx - bw/2 - 3}" x2="${cx + bw/2 + 3}" y1="${y(m.cap)}" y2="${y(m.cap)}" stroke="#D42D20" stroke-width="1.5" stroke-dasharray="3 2" opacity="${(m.n ? .75 : .25) * (dimMonth ? .5 : 1)}"/>`;
+    if (!ySelCat && yKind !== 'ot' && (m.n || !m.future)) g += `<line x1="${cx - bw/2 - 3}" x2="${cx + bw/2 + 3}" y1="${y(m.cap)}" y2="${y(m.cap)}" stroke="#D42D20" stroke-width="1.5" stroke-dasharray="3 2" opacity="${(m.n ? .75 : .25) * (dimMonth ? .5 : 1)}"/>`;
     g += `<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="10" fill="${picked || (ySelMonth === null && M.isNowYear && m.i === M.nowIdx) ? '#1B1E2B' : '#8A90A0'}" font-weight="${picked ? 700 : 400}">${MONTH_LETTER[m.i]}</text>`;
     // one generous tap target per month, the full height of the chart
     if (m.n) g += `<rect class="bar-hit" data-m="${m.i}" x="${cx - slot/2}" y="${T - 18}" width="${slot}" height="${H - T + 18}" fill="transparent"/>`;
   });
+  if (yKind === 'avg' && !ySelCat){
+    const basis = M.complete.length ? M.complete : M.past;
+    const av = basis.length ? basis.reduce((s,m) => s + m.reg, 0) / basis.length : 0;
+    if (av){ const ya = y(av);
+      g += `<line x1="${L}" x2="${W-R}" y1="${ya}" y2="${ya}" stroke="#111" stroke-width="1.5"/><rect x="${L}" y="${ya-17}" width="92" height="14" fill="#fff"/><text x="${L+2}" y="${ya-6}" font-size="10" font-weight="600" fill="#111">Average ${shortINR(av)}</text>`; }
+  }
   return `<svg class="bars" viewBox="0 0 ${W} ${H}" role="img" aria-label="Spend by month in ${M.Y}">${g}</svg>
     <div class="legend">${ySelCat
       ? `<span><i style="background:${catCol}"></i>${esc(ySelCat)} each month · scaled to this category</span>`
-      : `<span><i style="background:#3B6FE0"></i>Regular</span><span><i style="background:#A9C1F5"></i>One-time</span>
-         <span><i style="background:#E8453C"></i>Over cap</span><span><i class="tick"></i>40% cap</span>`}</div>`;
+      : `<span><i style="background:#111"></i>Regular</span><span><i style="background:#BDBDBD"></i>One-time</span>
+         <span><i style="background:#C62F22"></i>Over cap</span><span><i class="tick"></i>40% cap</span>`}</div>`;
 }
 
 function selBarHTML(M){
-  if (ySelMonth === null && !ySelCat) return '';
+  if (ySelMonth === null && !ySelCat && !yKind) return '';
   const bits = [];
+  if (yKind) bits.push(`<b>${{reg:'Regular', ot:'One-time', avg:'Monthly average'}[yKind]}</b>`);
   if (ySelMonth !== null){ const m = M.months[ySelMonth]; bits.push(`<b>${MONTHS[ySelMonth]}</b> · ${inr(Math.round(m.reg + m.ot))}`); }
   if (ySelCat) bits.push(`<b>${esc(ySelCat)}</b>`);
   return `<div class="ysel"><span>${bits.join(' &nbsp;·&nbsp; ')}</span><button id="yClear">Show the whole year</button></div>`;
@@ -1050,7 +1105,8 @@ function selBarHTML(M){
 
 function categoriesHTML(M){
   const scope = ySelMonth !== null ? [M.months[ySelMonth]] : M.past;
-  const rows = scope.flatMap(m => m.rows);
+  const rows = scope.flatMap(m => m.rows).filter(e => yKind === 'ot' ? isOneTimeEntry(e) : (yKind === 'reg' || yKind === 'avg') ? !isOneTimeEntry(e) : true);
+  const per = yKind === 'avg' ? Math.max(scope.length, 1) : 1;
   const cats = {};
   rows.forEach(e => {
     const c = cats[e.category] || (cats[e.category] = { c: e.category, reg: 0, ot: 0, n: 0, fixed: 0 });
@@ -1058,7 +1114,7 @@ function categoriesHTML(M){
     if (isFixed(e) && !isOneTimeEntry(e)) c.fixed += e.amount;
     c.n++;
   });
-  const list = Object.values(cats).map(c => ({ ...c, tot: c.reg + c.ot })).sort((a,b) => b.tot - a.tot);
+  const list = Object.values(cats).map(c => ({ ...c, reg: c.reg / per, ot: c.ot / per, fixed: c.fixed / per, tot: (c.reg + c.ot) / per })).sort((a,b) => b.tot - a.tot);
   const all = list.reduce((s,c) => s + Math.max(c.tot, 0), 0) || 1, max = list.length ? Math.max(list[0].tot, 1) : 1;
   if (!list.length) return `<p class="hint">Nothing recorded${ySelMonth !== null ? ' in ' + MONTHS[ySelMonth] : ''}.</p>`;
   return list.map(c => {
@@ -1168,7 +1224,7 @@ function renderYear(){
     </section>
     <section class="ysec">
       <h2>Where ${scopeName} went</h2>
-      <p class="lede">Share of everything spent${ySelMonth !== null ? '' : ' this year'}, one-time costs included. Tap one to trace it.</p>
+      <p class="lede">${yKind === 'reg' ? 'Regular spend only' : yKind === 'ot' ? 'One-time costs only' : yKind === 'avg' ? 'Average a month, regular spend' : 'Everything spent, one-time costs included'}${ySelMonth !== null ? '' : ' this year'}. Tap one to trace it.</p>
       ${categoriesHTML(M)}
     </section>
     <section class="ysec">
@@ -1185,7 +1241,8 @@ function renderYear(){
   const keep = () => { const y = window.scrollY; renderYear(); window.scrollTo(0, y); };
   document.querySelectorAll('#yearView .bar-hit').forEach(r => r.onclick = () => { ySelMonth = ySelMonth === +r.dataset.m ? null : +r.dataset.m; keep(); });
   document.querySelectorAll('#yearView .ycat').forEach(r => r.onclick = () => { ySelCat = ySelCat === r.dataset.cat ? null : r.dataset.cat; keep(); });
-  const clr = document.getElementById('yClear'); if (clr) clr.onclick = () => { ySelMonth = null; ySelCat = null; keep(); };
+  const clr = document.getElementById('yClear'); if (clr) clr.onclick = () => { ySelMonth = null; ySelCat = null; yKind = null; keep(); };
+  document.querySelectorAll('#yearView .ystat').forEach(b => b.onclick = () => { yKind = yKind === b.dataset.k ? null : b.dataset.k; keep(); });
   const cap = M.past.reduce((s,m) => s + m.cap, 0);
   const tops = M.past.reduce((s,m) => s + topupFor(`${M.Y}-${String(m.i+1).padStart(2,'0')}`), 0);
   document.getElementById('topupLinkWrap').hidden = true;
@@ -1328,7 +1385,7 @@ function fillCatFilter(cats, restCount){
   const sel = document.getElementById('catFilter');
   const opts = ['<option value="">All categories</option>']
     .concat(restCount ? [`<option value="__rest">Everything else (${restCount})</option>`] : [])
-    .concat([...new Set([...cats].sort((a,b) => b.total - a.total).map(c => c.cat))]
+    .concat([...new Set(cats.map(c => c.cat))].sort((a,b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))
       .map(c => `<option value="${esc(c)}">${esc(c)}</option>`));
   sel.innerHTML = opts.join('');
   const valid = filterCat === '__rest' ? !!restCount : cats.some(c => c.cat === filterCat);
@@ -1381,7 +1438,7 @@ function render(){
   } : null;
 
   if (filterCat === '__rest' ? !restAgg : (filterCat && !allCatsHere.some(c => c.cat === filterCat))) filterCat = null;
-  fillCatFilter(allCatsHere, restCats.length);
+  fillCatFilter(allCatsHere, 0);
   document.getElementById('dateInput').dataset.on = !!activeDate;
   document.getElementById('clearFilters').hidden = !filterCat && !activeDate;
 
@@ -1441,12 +1498,38 @@ function render(){
   document.getElementById('subtotal').innerHTML = subs.join('<br>');
 
   renderHero(periodTotal, periodCounted.length);
+  renderRank(countedCats, total);
 
   /* ---- the list: your last 5 entries until a filter is chosen ---- */
   const wrap = document.getElementById('listWrap');
-  if (!filterCat && !activeDate){
-    // the five you entered most recently in this month (or year), then laid out newest date first
-    const recent = [...rows].sort((a,b) => touched(b) - touched(a)).slice(0, 5).sort(byDateDesc);
+  const entryRow = (e, withYear) => {
+    const amt = isRefund(e) ? -Math.abs(e.amount) : e.amount;
+    const d = new Date(e.ts);
+    const date = fmtDate(e.ts) + (withYear && d.getFullYear() !== new Date().getFullYear() ? ' ' + String(d.getFullYear()).slice(2) : '');
+    return `<tr data-id="${e.id}">
+      <td class="num">${date}<span class="sub">${fmtTime(e.ts)}</span></td>
+      <td><div class="cat-cell"><i class="dot" style="background:${colorFor(e.category)}"></i>${esc(e.category)}</div>
+          <span class="sub">${esc(e.mode)}${e.note ? ' · ' + esc(e.note) : ''}${kindTag(e)}</span></td>
+      <td class="amt num${amt < 0 ? ' neg' : ''}">${inr(amt)}</td></tr>`;
+  };
+  document.getElementById('searchX').hidden = !searchQ;
+  if (searchQ){
+    // comments, category names and amounts, across every month
+    const q = searchQ.trim().toLowerCase(), qn = q.replace(/[₹,\s]/g, '');
+    const isNum = /^\d+(\.\d+)?$/.test(qn);
+    const hits = db.expenses.filter(e =>
+      (e.note || '').toLowerCase().includes(q) || e.category.toLowerCase().includes(q) ||
+      (isNum && String(e.amount).includes(qn))).sort(byDateDesc);
+    const shown = hits.slice(0, 60);
+    wrap.innerHTML = !hits.length
+      ? `<p class="hint">Nothing matches “${esc(searchQ.trim())}”.</p>`
+      : `<div class="list-label">${hits.length} match${hits.length === 1 ? '' : 'es'} across all months${hits.length > 60 ? ' · showing the newest 60' : ''} · ${inr(Math.round(hits.reduce((s,e) => s + (isRefund(e) ? -e.amount : e.amount), 0)))} in total</div>
+         <table class="tbl recent"><tbody>${shown.map(e => entryRow(e, true)).join('')}</tbody></table>`;
+    wrap.querySelectorAll('tbody tr').forEach(tr => tr.onclick = () => openDetail(tr.dataset.id));
+  } else if (!filterCat && !activeDate){
+    // the ones you entered most recently in this month (or year), laid out newest date first
+    const recent = [...rows].sort((a,b) => touched(b) - touched(a)).slice(0, recentN).sort(byDateDesc);
+    const more = rows.length > recentN;
     wrap.innerHTML = !recent.length
       ? `<p class="hint">Nothing recorded in ${esc(periodName())} yet.</p>`
       : `<div class="list-label">Last ${recent.length} added</div>
@@ -1456,8 +1539,13 @@ function render(){
              <td><div class="cat-cell"><i class="dot" style="background:${colorFor(e.category)}"></i>${esc(e.category)}</div>
                  <span class="sub">${esc(e.mode)}${e.note ? ' · ' + esc(e.note) : ''}${kindTag(e)}</span></td>
              <td class="amt num${e.amount < 0 ? ' neg' : ''}">${inr(e.amount)}</td>
-           </tr>`).join('')}</tbody></table>`;
+           </tr>`).join('')}</tbody></table>
+         ${rows.length > 5 ? `<button class="morebtn" id="moreBtn">${more ? `Show ${Math.min(5, rows.length - recentN)} more` : `All ${rows.length} shown`}${recentN > 5 ? '<small> · hold to collapse</small>' : ''}</button>` : ''}`;
     wrap.querySelectorAll('tbody tr').forEach(tr => tr.onclick = () => openDetail(tr.dataset.id));
+    const mb = document.getElementById('moreBtn');
+    if (mb) holdable(mb,
+      () => { if (rows.length > recentN){ recentN += 5; render(); } },
+      () => { if (recentN > 5){ recentN = 5; render(); document.getElementById('listWrap').scrollIntoView({ behavior: 'smooth', block: 'start' }); toast('Back to the last 5'); } });
   } else if (filterCat === '__rest' && restAgg){
     const pct = total ? restAgg.total / total * 100 : 0;
     wrap.innerHTML = `<div class="rest-head">
@@ -1533,6 +1621,62 @@ function render(){
     ? `${labelFor(currentMonth).split(' ')[0]} budget ${inr(Math.round(bl.cap))} — 40% of ${inr(bl.income)} income${bl.topup ? ` + ${inr(bl.topup)} top-up` : ''}.`
     : `${currentYear} budget ${inr(Math.round(bl.cap))} across ${bl.months} tracked month${bl.months === 1 ? '' : 's'}.`;
   renderBanners();
+}
+
+// a tap does one thing, holding for half a second does another
+function holdable(el, onTap, onHold){
+  let t = null, held = false, touch = false, armed = false;   // armed: the press began on this button
+  const start = () => { armed = true; held = false; clearTimeout(t); t = setTimeout(() => { held = true; el.classList.add('held'); if (navigator.vibrate) try { navigator.vibrate(12); } catch(e){} onHold(); }, 500); };
+  const end = (fire) => { clearTimeout(t); el.classList.remove('held'); if (fire && armed && !held) onTap(); held = false; armed = false; };
+  el.addEventListener('touchstart', e => { touch = true; start(); }, { passive: true });
+  el.addEventListener('touchend', e => { e.preventDefault(); end(true); });
+  el.addEventListener('touchmove', () => { clearTimeout(t); });
+  el.addEventListener('touchcancel', () => end(false));
+  el.addEventListener('mousedown', () => { if (!touch) start(); });
+  el.addEventListener('mouseup', () => { if (!touch) end(true); });
+  el.addEventListener('mouseleave', () => { if (!touch) end(false); });
+  el.addEventListener('contextmenu', e => e.preventDefault());
+}
+
+// where the month went: every category largest first, against the same days of the month before
+function renderRank(cats, total){
+  const box = document.getElementById('rankWrap');
+  const list = [...cats].filter(c => c.total > 0).sort((a,b) => b.total - a.total);
+  if (!list.length){ box.innerHTML = `<div class="rk-head"><h2 class="ptitle">Where it went</h2></div><p class="hint">Nothing spent ${activeDate ? 'on this day' : 'yet this month'}.</p>`; return; }
+  let prev = null, cmp = '';
+  if (!activeDate){
+    const [y, m] = currentMonth.split('-').map(Number);
+    const pd = new Date(y, m - 2, 1), pk = monthKey(pd), now = new Date();
+    const cutoff = currentMonth === monthKey(now) ? now.getDate() : 31;
+    const acc = {};
+    ledger().forEach(e => { const d = new Date(e.ts);
+      if (monthKey(d) === pk && !isOneTimeEntry(e) && !isRefund(e) && d.getDate() <= cutoff) acc[e.category] = (acc[e.category] || 0) + e.amount; });
+    if (Object.keys(acc).length){ prev = acc; cmp = cutoff < 31 ? `1–${cutoff} ${MONTHS[pd.getMonth()].slice(0,3)}` : MONTHS[pd.getMonth()].slice(0,3); }
+  }
+  const max = list[0].total, shown = rankAll ? list : list.slice(0, 5);
+  box.innerHTML = `<div class="rk-head"><h2 class="ptitle">Where it went</h2>
+      ${list.length > 5 ? `<button class="rk-all" id="rkAll">${rankAll ? 'Top 5' : `All ${list.length}`}</button>` : ''}</div>
+    <p class="rk-sub">${activeDate ? 'This day' : 'Regular spend'} · tap a category to see its entries</p>
+    ${shown.map(c => {
+      const on = filterCat === c.cat, dim = filterCat && !on;
+      let delta = '';
+      if (prev){
+        const dd = c.total - (prev[c.cat] || 0);
+        delta = Math.abs(dd) < 50 ? `<span class="eq">same as ${cmp}</span>`
+          : dd > 0 ? `<span class="up">▲ ${inr(Math.round(dd))} vs ${cmp}</span>` : `<span class="dn">▼ ${inr(Math.round(-dd))} vs ${cmp}</span>`;
+      }
+      return `<button class="rk${on ? ' on' : ''}${dim ? ' dim' : ''}" data-cat="${esc(c.cat)}">
+        <span class="rk-top"><span class="rk-name"><i style="background:${colorFor(c.cat)}"></i>${esc(c.cat)}</span><b>${inr(Math.round(c.total))}</b></span>
+        <span class="rk-bar"><i style="width:${(c.total / max * 100).toFixed(1)}%"></i></span>
+        <span class="rk-meta"><span>${Math.round(c.total / (total || 1) * 100)}% · ${c.items.length} entr${c.items.length === 1 ? 'y' : 'ies'}</span>${delta}</span>
+      </button>`; }).join('')}`;
+  box.querySelectorAll('.rk').forEach(b => b.onclick = () => {
+    filterCat = filterCat === b.dataset.cat ? null : b.dataset.cat;
+    openCat = filterCat; searchQ = ''; document.getElementById('searchIn').value = '';
+    render();
+    if (filterCat) document.getElementById('listWrap').closest('section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  const ra = document.getElementById('rkAll'); if (ra) ra.onclick = () => { rankAll = !rankAll; render(); };
 }
 
 // the month's headline: what's gone out, against the budget, as a fuel gauge
@@ -1614,7 +1758,8 @@ periodBtn.onclick = (ev) => {
     </button>`).join('');
 
   menu.querySelectorAll('button').forEach(b => b.onclick = () => {
-    if (viewMode === 'month') currentMonth = b.dataset.p; else { currentYear = b.dataset.p; ySelMonth = null; ySelCat = null; }
+    if (viewMode === 'month') currentMonth = b.dataset.p; else { currentYear = b.dataset.p; ySelMonth = null; ySelCat = null; yKind = null; }
+    recentN = 5;
     activeDate = null; document.getElementById('dateInput').value = ''; openCat = null; filterCat = null;
     menu.classList.remove('open');
     periodBtn.setAttribute('aria-expanded', false);
@@ -1638,6 +1783,8 @@ dateInput.onchange = () => {
   }
   render();
 };
+document.getElementById('searchIn').addEventListener('input', (ev) => { searchQ = ev.target.value; render(); });
+document.getElementById('searchX').onclick = () => { searchQ = ''; const i = document.getElementById('searchIn'); i.value = ''; render(); i.focus(); };
 document.getElementById('catFilter').onchange = (ev) => {
   filterCat = ev.target.value || null;
   openCat = filterCat;
