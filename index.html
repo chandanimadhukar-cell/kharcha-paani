@@ -2763,7 +2763,7 @@ const budgetBoth = (p) => {
                       : { inr: p.budget * planRate(p), loc: p.budget };
 };
 // "$1,234 · ₹1,03,000": the trip's currency first, rupees after, unless the trip is in rupees
-const both = (p, v) => planCur(p) === 'INR' ? fmtCur(v.inr, 'INR') : `${fmtCur(v.loc, planCur(p))} <span class="grey">${fmtCur(v.inr, 'INR')}</span>`;
+const both = (p, v) => planCur(p) === 'INR' ? fmtCur(v.inr, 'INR') : `${fmtCur(v.loc, planCur(p))} <span class="grey">(${fmtCur(v.inr, 'INR')})</span>`;
 
 /* ---- today's rate, fetched once a day and cached ---- */
 const todayKey = () => dayKey(Date.now());
@@ -2949,7 +2949,7 @@ function renderVisa(box, p){
     <div class="visa-total">
       <span class="pp-lbl">Your share</span>
       <div class="visa-amt">${fmtCur(foreign ? mine.loc : mine.inr, cur)}</div>
-      ${foreign ? `<div class="visa-inr">${fmtCur(mine.inr, 'INR')}</div>` : ''}
+      ${foreign ? `<div class="visa-inr">(${fmtCur(mine.inr, 'INR')})</div>` : ''}
       ${p.budget ? `<div class="visa-bud">of ${both(p, bud)} · <b class="${left.inr < 0 ? 'over' : ''}">${left.inr >= 0 ? fmtCur(foreign ? left.loc : left.inr, cur) + ' left' : fmtCur(foreign ? -left.loc : -left.inr, cur) + ' over'}</b></div>
         <div class="gauge pl-g${mine.inr > bud.inr ? ' over' : ''}"><i class="g-fill" style="width:${Math.min(mine.inr / scale * 100, 100)}%"></i><i class="g-cap" style="left:${bud.inr / scale * 100}%"></i></div>`
         : `<button class="pp-link" id="plSetBud">Set a budget</button>`}
@@ -2967,7 +2967,7 @@ function renderVisa(box, p){
           <td class="num">${fmtDate(x.ts)}<span class="sub">${fmtTime(x.ts)}</span></td>
           <td><div class="cat-cell"><i class="dot" style="background:${planCatCol(x.category)}"></i>${esc(x.category)}</div>
             <span class="sub">${esc(x.paidBy)}${x.note ? ' · ' + esc(x.note) : ''}${n ? ` · <span class="ktag">split ${n + 1} ways</span>` : ''}</span></td>
-          <td class="amt num">${fmtCur(x.amount * k, xc)}${other ? `<span class="sub grey">${other}</span>` : ''}</td></tr>`; }).join('')}</tbody></table>`
+          <td class="amt num">${fmtCur(x.amount * k, xc)}${other ? `<span class="sub grey">(${other})</span>` : ''}</td></tr>`; }).join('')}</tbody></table>`
         : `<p class="hint">No expenses yet. Add the first one below.</p>`}
     </div>
     <div class="pp-mrz" aria-hidden="true">${('V<' + (p.code || 'XXX') + '<' + p.name.toUpperCase().replace(/[^A-Z]/g, '<') + '<'.repeat(44)).slice(0, 44)}</div>
@@ -3027,7 +3027,7 @@ function drawPlanCur(){
   document.getElementById('plBudSym').textContent = symOf(d.budgetCur);
   const v = evalExpr(document.getElementById('plBudget').value), conv = document.getElementById('plBudConv');
   if (!foreign || !v || !d.rate) conv.innerHTML = v && foreign && !d.rate ? 'Add the rate to see it in both currencies.' : 'Optional. You can change it any time.';
-  else conv.innerHTML = d.budgetCur === 'INR' ? `≈ ${fmtCur(v / d.rate, d.cur)}` : `≈ ${fmtCur(v * d.rate, 'INR')}`;
+  else conv.innerHTML = d.budgetCur === 'INR' ? `(≈ ${fmtCur(v / d.rate, d.cur)})` : `(≈ ${fmtCur(v * d.rate, 'INR')})`;
 }
 async function pullRate(){
   const d = plDraft; if (d.cur === 'INR'){ d.rate = 1; drawPlanCur(); return; }
@@ -3156,9 +3156,9 @@ function pxConvNote(){
     out.textContent = ways > 1 ? `Split ${ways} ways: you and ${pxSplit.join(', ')}` : 'All yours';
     return;
   }
-  conv.innerHTML = (expr ? `= ${fmtCur(amt, pxCur)} ` : '') + (other(amt) ? `≈ ${other(amt)}` : '');
+  conv.innerHTML = (expr ? `= ${fmtCur(amt, pxCur)} ` : '') + (other(amt) ? `(≈ ${other(amt)})` : '');
   const mine = amt / ways;
-  out.innerHTML = `Your share <b>${fmtCur(mine, pxCur)}</b>${other(mine) ? ` <span class="grey">${other(mine)}</span>` : ''} · ${ways > 1 ? `${fmtCur(amt, pxCur)} split ${ways} ways` : 'all yours'}`;
+  out.innerHTML = `Your share <b>${fmtCur(mine, pxCur)}</b>${other(mine) ? ` <span class="grey">(${other(mine)})</span>` : ''} · ${ways > 1 ? `${fmtCur(amt, pxCur)} split ${ways} ways` : 'all yours'}`;
 }
 function openPexSheet(p, x){
   pxPlan = p.id; pxEditing = x ? x.id : null;
