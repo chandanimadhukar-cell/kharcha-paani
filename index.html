@@ -537,8 +537,40 @@
       repeating-radial-gradient(circle at 100% 100%,transparent 0 18px,rgba(160,60,40,.04) 18px 19px);
     color:var(--pp-ink);min-height:70vh}
   .pp-page{padding:18px 20px 26px;border-top:6px double rgba(28,42,74,.25)}
+  #totalBox[hidden],#listBox[hidden]{display:none!important}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 18px}
+  .tile{position:relative;overflow:hidden;aspect-ratio:3/2;border-radius:22px;border:1px solid #1B1E2B;text-align:left;
+    display:flex;flex-direction:column;justify-content:flex-end;padding:11px 13px 11px;color:#1B1E2B;font:inherit;
+    transition:transform .15s, box-shadow .2s;-webkit-tap-highlight-color:transparent}
+  .tile:active{transform:scale(.97)}
+  .t-cat{background:linear-gradient(160deg,#FBF4E6 0%,#F4EAD6 100%);color:#7A3E12}
+  .t-list{background:linear-gradient(160deg,#EEF2F8 0%,#E2E9F3 100%);color:#1F3F6E}
+  .tile[aria-expanded="true"]{box-shadow:inset 0 0 0 2px currentColor}
+  .t-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .t-ic{position:absolute;top:10px;left:11px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.75);display:grid;place-items:center;border:1px solid rgba(0,0,0,.08)}
+  .t-ic svg{width:16px;height:16px}
+  .t-name{position:relative;font:700 14px/1.15 'Outfit','Inter',sans-serif;color:#1B1E2B;margin-bottom:3px;letter-spacing:-.01em}
+  .t-sum{position:relative;font-size:11px;line-height:1.35;color:#4A4D5A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .t-sum b{color:#1B1E2B}
+  .t-chev{position:absolute;top:11px;right:13px;font-size:16px;line-height:1;transition:transform .2s;color:#1B1E2B}
+  .tile[aria-expanded="true"] .t-chev{transform:rotate(180deg)}
+  /* arranging stamps */
+  .pp-stamps.arranging .pp-stamp{animation:ppwig .32s ease-in-out infinite alternate;touch-action:none;cursor:grab}
+  .pp-stamps.arranging .pp-slot:nth-child(2n) .pp-stamp{animation-delay:-.16s}
+  @keyframes ppwig{from{transform:rotate(calc(var(--rot) - 1.6deg))}to{transform:rotate(calc(var(--rot) + 1.6deg))}}
+  @media (prefers-reduced-motion:reduce){.pp-stamps.arranging .pp-stamp{animation:none}}
+  .pp-slot.dragging{z-index:5;opacity:.92}
+  .pp-slot.dragging .pp-stamp{animation:none;transform:rotate(var(--rot)) scale(1.08);filter:drop-shadow(0 8px 14px rgba(0,0,0,.25))}
+  .pp-x{position:absolute;top:2px;left:calc(50% - 70px);width:28px;height:28px;border-radius:50%;background:#B23A2E;color:#fff;font-size:14px;line-height:28px;text-align:center;border:2px solid #F3EEE1;z-index:3}
+  .pp-done{font:700 12px 'Courier Prime',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;background:#1C2A4A;color:#fff;padding:7px 14px;border-radius:999px}
+  .pp-arrange-hint{font-size:12.5px;color:var(--pp-soft);margin:-4px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
   .pp-top{display:flex;justify-content:space-between;font:700 11px 'Courier Prime',ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--pp-soft)}
   .pp-title{font:700 28px/1.15 'Libre Caslon Text',Georgia,serif;margin:12px 0 6px;color:var(--pp-ink)}
+  /* the count stamp: a third over the word, two thirds outside, up and to the right */
+  .pp-tw{position:relative;display:inline-block}
+  .pp-count{position:absolute;width:74px;height:74px;right:-50px;top:-22px;color:#B23A2E;transform:rotate(-16deg);
+    filter:blur(.55px);opacity:.8;mix-blend-mode:multiply;pointer-events:none}
+  .pp-count svg{width:100%;height:100%;display:block}
   .pp-lede{font-size:13.5px;color:var(--pp-soft);margin:0 0 18px;max-width:36ch}
   .pp-stamps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;padding:6px 0 10px}
   .pp-slot{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -655,8 +687,25 @@
     <div class="subtotal" id="subtotal"></div>
   </section>
 
-  <section class="viz total pcard" id="totalBox">
-    <h2 class="ptitle">Where it went</h2>
+  <div class="tiles" role="group" aria-label="Open a section">
+    <button class="tile t-cat" id="tileCat" aria-expanded="false" aria-controls="totalBox">
+      <svg class="t-art" viewBox="0 0 160 160" aria-hidden="true"><circle cx="128" cy="134" r="62" fill="none" stroke="currentColor" stroke-width="14" opacity=".09"/><circle cx="128" cy="134" r="34" fill="currentColor" opacity=".06"/><path d="M-6 52 Q40 22 86 50 T176 44" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".14"/><circle cx="34" cy="128" r="9" fill="currentColor" opacity=".08"/></svg>
+      <span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z" fill="currentColor" opacity=".9"/><path d="M14 2.2V10h7.8A8 8 0 0 0 14 2.2z" fill="currentColor" opacity=".45"/></svg></span>
+      <span class="t-name">Category wise Expenses</span>
+      <span class="t-sum" id="tileCatSum"></span>
+      <span class="t-chev" aria-hidden="true">⌄</span>
+    </button>
+    <button class="tile t-list" id="tileList" aria-expanded="false" aria-controls="listBox">
+      <svg class="t-art" viewBox="0 0 160 160" aria-hidden="true"><g stroke="currentColor" stroke-width="1.2" opacity=".12"><path d="M-10 96 L170 66"/><path d="M-10 114 L170 84"/><path d="M-10 132 L170 102"/><path d="M-10 150 L170 120"/><path d="M-10 168 L170 138"/></g><rect x="104" y="-14" width="70" height="70" rx="22" fill="currentColor" opacity=".06" transform="rotate(18 139 21)"/><circle cx="22" cy="30" r="5" fill="currentColor" opacity=".1"/></svg>
+      <span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg></span>
+      <span class="t-name">Detailed List</span>
+      <span class="t-sum" id="tileListSum"></span>
+      <span class="t-chev" aria-hidden="true">⌄</span>
+    </button>
+  </div>
+
+  <section class="viz total pcard" id="totalBox" hidden>
+    <h2 class="ptitle">Category wise Expenses</h2>
     <div class="donut-wrap" id="donutWrap">
       <svg viewBox="0 0 200 200" id="donut" aria-label="Spend by category"></svg>
       <div class="donut-center">
@@ -668,8 +717,8 @@
     <div id="trendWrap" hidden></div>
   </section>
 
-  <section class="pcard">
-    <h2 class="ptitle">Entries</h2>
+  <section class="pcard" id="listBox" hidden>
+    <h2 class="ptitle">Detailed List</h2>
     <div class="search">
       <span class="s-ic" aria-hidden="true">⌕</span>
       <input id="searchIn" type="search" placeholder="Search comments, categories, amounts" autocomplete="off" enterkeyhint="search">
@@ -1413,6 +1462,33 @@ function tipsHTML(M){
   return tips.slice(0, 4).join('');
 }
 
+// the Year page's two tiles: same look as the Month page's, built from them
+let yTileOpen = { cat: false, an: false };
+function yearTiles(scopeName){
+  const wrap = document.getElementById('yTiles');
+  const cats = [...document.querySelectorAll('#yCatSec .ycat')];
+  const cards = [...document.querySelectorAll('#yAnSec .cards')].map(c => c.querySelectorAll('.card').length);
+  const mk = (srcId, key, name, sum, target) => {
+    const t = document.getElementById(srcId).cloneNode(true);
+    t.id = 'y' + srcId; t.setAttribute('aria-controls', target); t.setAttribute('aria-expanded', String(yTileOpen[key]));
+    t.querySelector('.t-name').textContent = name;
+    const sm = t.querySelector('.t-sum'); sm.id = ''; sm.innerHTML = sum;
+    t.onclick = () => {
+      yTileOpen[key] = !yTileOpen[key];
+      const y = window.scrollY; renderYear(); window.scrollTo(0, y);
+      if (yTileOpen[key]) setTimeout(() => document.getElementById(target).scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+    };
+    wrap.appendChild(t);
+  };
+  const top = cats[0];
+  mk('tileCat', 'cat', 'Category wise Expenses', cats.length
+    ? `<b>${cats.length}</b> categor${cats.length === 1 ? 'y' : 'ies'} in ${esc(String(scopeName))}<br>Top: ${esc(top.dataset.cat)} <b>${shortINR(Math.round(Number(top.querySelector('.ycat-val b').textContent.replace(/[^0-9.]/g, '')) || 0))}</b>`
+    : 'Nothing recorded yet', 'yCatSec');
+  mk('tileList', 'an', 'Expense analysis', `<b>${cards[0] || 0}</b> change${cards[0] === 1 ? '' : 's'} · <b>${cards[1] || 0}</b> tip${cards[1] === 1 ? '' : 's'}<br>How to stay under 40%`, 'yAnSec');
+  // the second tile gets a chart icon instead of the list icon
+  document.querySelector('#ytileList .t-ic').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg>';
+}
+
 function renderYear(){
   const M = yearModel();
   if (ySelMonth !== null && !M.months[ySelMonth].n) ySelMonth = null;
@@ -1426,11 +1502,13 @@ function renderYear(){
       ${barsHTML(M)}
       ${selBarHTML(M)}
     </section>
-    <section class="ysec">
-      <h2>Where ${scopeName} went</h2>
+    <div class="tiles" id="yTiles"></div>
+    <section class="ysec" id="yCatSec"${yTileOpen.cat ? '' : ' hidden'}>
+      <h2>Category wise Expenses · ${scopeName}</h2>
       <p class="lede">${yKind === 'reg' ? 'Regular spend only' : yKind === 'ot' ? 'One-time costs only' : yKind === 'avg' ? 'Average a month, regular spend' : 'Everything spent, one-time costs included'}${ySelMonth !== null ? '' : ' this year'}. Tap one to trace it.</p>
       ${categoriesHTML(M)}
     </section>
+    <div id="yAnSec"${yTileOpen.an ? '' : ' hidden'}>
     <section class="ysec">
       <h2>What changed</h2>
       <p class="lede">Only spend that moves month to month.</p>
@@ -1441,7 +1519,9 @@ function renderYear(){
       <h2>Staying under 40%</h2>
       <p class="lede">Based on ${ySelMonth !== null ? MONTHS[ySelMonth] : 'your latest full month'}, worked out from your own numbers.</p>
       <div class="cards">${tipsHTML(M)}</div>
-    </section>`;
+    </section>
+    </div>`;
+  yearTiles(scopeName);
   const keep = () => { const y = window.scrollY; renderYear(); window.scrollTo(0, y); };
   document.querySelectorAll('#yearView .bar-hit').forEach(r => r.onclick = () => { ySelMonth = ySelMonth === +r.dataset.m ? null : +r.dataset.m; keep(); });
   document.querySelectorAll('#yearView .ycat').forEach(r => r.onclick = () => { ySelCat = ySelCat === r.dataset.cat ? null : r.dataset.cat; keep(); });
@@ -1710,6 +1790,7 @@ function render(){
 
   renderHero(periodTotal, periodCounted.length);
   renderRank(countedCats, total);
+  renderTiles(countedCats, rows);
 
   /* ---- the list: your last 5 entries until a filter is chosen ---- */
   const wrap = document.getElementById('listWrap');
@@ -1849,11 +1930,35 @@ function holdable(el, onTap, onHold){
   el.addEventListener('contextmenu', e => e.preventDefault());
 }
 
+// the two tiles under the hero: each opens its panel, a second tap closes it
+let tileOpen = { cat: false, list: false };
+function renderTiles(cats, rows){
+  const top = [...cats].filter(c => c.total > 0).sort((a,b) => b.total - a.total);
+  const filtered = !!(activeDate || filterCat || searchQ);
+  document.getElementById('tileCatSum').innerHTML = top.length
+    ? `<b>${top.length}</b> categor${top.length === 1 ? 'y' : 'ies'}<br>Top: ${esc(top[0].cat)} <b>${inr(Math.round(top[0].total))}</b>`
+    : 'Nothing spent yet';
+  const latest = [...rows].sort((a,b) => b.ts - a.ts)[0];
+  document.getElementById('tileListSum').innerHTML = rows.length
+    ? `<b>${rows.length}</b> entr${rows.length === 1 ? 'y' : 'ies'}${filtered ? ' · filtered' : ''}<br>Latest: ${esc(latest.category)} <b>${inr(Math.round(latest.amount))}</b>`
+    : 'No entries yet';
+  [['cat', 'tileCat', 'totalBox'], ['list', 'tileList', 'listBox']].forEach(([k, t, b]) => {
+    document.getElementById(t).setAttribute('aria-expanded', String(tileOpen[k]));
+    document.getElementById(b).hidden = !tileOpen[k];
+  });
+}
+[['cat', 'tileCat', 'totalBox'], ['list', 'tileList', 'listBox']].forEach(([k, t, b]) => {
+  document.getElementById(t).onclick = () => {
+    tileOpen[k] = !tileOpen[k]; render();
+    if (tileOpen[k]) setTimeout(() => document.getElementById(b).scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+  };
+});
+
 // where the month went: every category largest first, against the same days of the month before
 function renderRank(cats, total){
   const box = document.getElementById('rankWrap');
   const list = [...cats].filter(c => c.total > 0).sort((a,b) => b.total - a.total);
-  if (!list.length){ box.innerHTML = `<div class="rk-head"><h2 class="ptitle">Where it went</h2></div><p class="hint">Nothing spent ${activeDate ? 'on this day' : 'yet this month'}.</p>`; return; }
+  if (!list.length){ box.innerHTML = `<div class="rk-head"><h2 class="ptitle">Category wise Expenses</h2></div><p class="hint">Nothing spent ${activeDate ? 'on this day' : 'yet this month'}.</p>`; return; }
   let prev = null, cmp = '';
   if (!activeDate){
     const [y, m] = currentMonth.split('-').map(Number);
@@ -1865,7 +1970,7 @@ function renderRank(cats, total){
     if (Object.keys(acc).length){ prev = acc; cmp = cutoff < 31 ? `1–${cutoff} ${MONTHS[pd.getMonth()].slice(0,3)}` : MONTHS[pd.getMonth()].slice(0,3); }
   }
   const max = list[0].total, shown = rankAll ? list : list.slice(0, 5);
-  box.innerHTML = `<div class="rk-head"><h2 class="ptitle">Where it went</h2>
+  box.innerHTML = `<div class="rk-head"><h2 class="ptitle">Category wise Expenses</h2>
       ${list.length > 5 ? `<button class="rk-all" id="rkAll">${rankAll ? 'Top 5' : `All ${list.length}`}</button>` : ''}</div>
     <p class="rk-sub">${activeDate ? 'This day' : 'Regular spend'} · tap a category to see its entries</p>
     ${shown.map(c => {
@@ -1884,6 +1989,7 @@ function renderRank(cats, total){
   box.querySelectorAll('.rk').forEach(b => b.onclick = () => {
     filterCat = filterCat === b.dataset.cat ? null : b.dataset.cat;
     openCat = filterCat; searchQ = ''; document.getElementById('searchIn').value = '';
+    if (filterCat) tileOpen.list = true;
     render();
     if (filterCat) document.getElementById('listWrap').closest('section').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
@@ -2687,7 +2793,8 @@ async function refreshPlanRate(p){
 
 /* ---- state ---- */
 let openPlanId = null;        // null = the passport's stamp page
-let stampArmed = null;        // a stamp held down, showing its delete prompt
+let stampArmed = null;        // a stamp whose ✕ was tapped, showing its remove prompt
+let arranging = false;        // hold a stamp: every stamp wiggles and can be dragged into place
 const plans = () => (db.plans = db.plans || []);
 const planById = (id) => plans().find(p => p.id === id);
 const newId = (pre) => `${pre}-${Date.now()}-${Math.random().toString(36).slice(2,7)}`;
@@ -2703,19 +2810,27 @@ function renderPlans(){
 
 /* ---- the stamp page ---- */
 function renderPassport(box){
-  const list = [...plans()].sort((a,b) => (b.startTs || b.createdAt) - (a.startTs || a.createdAt));
+  // your own order once you've arranged them; trips not yet placed go first, newest first
+  const list = [...plans()].sort((a,b) => {
+    const ao = a.order == null, bo = b.order == null;
+    if (ao !== bo) return ao ? -1 : 1;
+    if (ao) return (b.startTs || b.createdAt) - (a.startTs || a.createdAt);
+    return a.order - b.order;
+  });
   const mrz = ('P<IND' + 'KHARCHA<<PAANI' + '<'.repeat(40)).slice(0, 44);
   const mrz2 = (String(list.length).padStart(2,'0') + 'STAMPS' + '<'.repeat(10) + todayKey().replace(/-/g,'').slice(2) + '<'.repeat(30)).slice(0, 44);
   box.innerHTML = `<div class="pp">
     <div class="pp-page">
       <div class="pp-top"><span>Visas</span><span>Page ${String(list.length + 1).padStart(2,'0')}</span></div>
-      <h2 class="pp-title">Your travels</h2>
-      <p class="pp-lede">Each trip is a stamp with its own currency and your budget. Only your share is counted. Tap one to open it, hold to remove it.</p>
-      <div class="pp-stamps">
+      <h2 class="pp-title">Your <span class="pp-tw">travels${countStamp(list.length)}</span></h2>
+      <p class="pp-lede">Plan and track all your trips here.</p>
+      ${arranging ? `<div class="pp-arrange-hint"><span>Drag stamps to arrange them. Tap ✕ to remove.</span><button class="pp-done" id="ppDone">Done</button></div>` : ''}
+      <div class="pp-stamps${arranging ? ' arranging' : ''}" id="ppStamps">
         ${list.map((pl, i) => {
           const h = hashStr(pl.id), rot = ((h % 13) - 6) * 1.1;
           const spent = sumBoth(pl, pl.expenses || [], shareFrac);
-          return `<div class="pp-slot">
+          return `<div class="pp-slot" data-slot="${pl.id}">
+            ${arranging && stampArmed !== pl.id ? `<button class="pp-x" data-x="${pl.id}" aria-label="Remove ${esc(pl.name)}">✕</button>` : ''}
             <button class="pp-stamp${stampArmed === pl.id ? ' armed' : ''}" data-pl="${pl.id}" style="--rot:${rot}deg" aria-label="${esc(pl.name)}">
               ${stampSVG(pl, 132)}
             </button>
@@ -2723,7 +2838,7 @@ function renderPassport(box){
             ${stampArmed === pl.id ? `<div class="pp-confirm"><span>Remove ${esc(pl.name)}${(pl.expenses || []).length ? ` and its ${(pl.expenses || []).length} expense${(pl.expenses || []).length === 1 ? '' : 's'}` : ''}?</span>
               <div><button class="pp-del" data-del="${pl.id}">Remove</button><button class="pp-keep">Keep</button></div></div>` : ''}
           </div>`; }).join('')}
-        <div class="pp-slot"><button class="pp-blank" id="plNewBtn"><span>+</span>New stamp</button></div>
+        ${arranging ? '' : `<div class="pp-slot"><button class="pp-blank" id="plNewBtn"><span>+</span>New stamp</button></div>`}
       </div>
       ${list.length ? (() => {
         const tot = list.reduce((a, pl) => { a.mine += sumBoth(pl, pl.expenses || [], shareFrac).inr; a.n += (pl.expenses || []).length; return a; }, { mine: 0, n: 0 });
@@ -2736,15 +2851,69 @@ function renderPassport(box){
         </div>`; })() : ''}
       <div class="pp-mrz" aria-hidden="true">${mrz}<br>${mrz2}</div>
     </div></div>`;
-  document.getElementById('plNewBtn').onclick = () => openPlanSheet(null);
-  box.querySelectorAll('.pp-stamp').forEach(b => holdable(b,
-    () => { if (stampArmed){ stampArmed = null; render(); return; } openPlanId = b.dataset.pl; render(); window.scrollTo(0, 0); },
-    () => { stampArmed = b.dataset.pl; render(); }));
+  const nb = document.getElementById('plNewBtn'); if (nb) nb.onclick = () => openPlanSheet(null);
+  const dn = document.getElementById('ppDone'); if (dn) dn.onclick = () => { arranging = false; stampArmed = null; render(); };
+  box.querySelectorAll('.pp-x').forEach(b => b.onclick = (e) => { e.stopPropagation(); stampArmed = b.dataset.x; render(); });
+  if (arranging) box.querySelectorAll('.pp-stamp').forEach(b => dragStamp(b));
+  else box.querySelectorAll('.pp-stamp').forEach(b => holdable(b,
+    () => { openPlanId = b.dataset.pl; render(); window.scrollTo(0, 0); },
+    () => { arranging = true; stampArmed = null; render(); }));
   box.querySelectorAll('.pp-keep').forEach(b => b.onclick = () => { stampArmed = null; render(); });
   box.querySelectorAll('.pp-del').forEach(b => b.onclick = () => {
     const pl = planById(b.dataset.del);
     db.plans = plans().filter(x => x.id !== b.dataset.del); stampArmed = null;
+    if (!db.plans.length) arranging = false;
     save(); render(); toast(`${pl ? pl.name : 'Plan'} removed`);
+  });
+}
+
+/* ---- a soft round stamp over "travels" counting your stamps ---- */
+function countStamp(n){
+  const ring = 'STAMPS \u2022 STAMPS \u2022 STAMPS \u2022 ';
+  return `<span class="pp-count" aria-label="${n} stamp${n === 1 ? '' : 's'}"><svg viewBox="0 0 100 100" aria-hidden="true">
+    <defs><path id="ppArc" d="M50 50 m-35 0 a35 35 0 1 1 70 0 a35 35 0 1 1 -70 0"/></defs>
+    <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3.2"/>
+    <circle cx="50" cy="50" r="41" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <circle cx="50" cy="50" r="27" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <text font-family="Courier Prime,ui-monospace,monospace" font-size="9.2" font-weight="700" letter-spacing="1.6" fill="currentColor"><textPath href="#ppArc">${ring}</textPath></text>
+    <text x="50" y="${n > 99 ? 58 : 61}" text-anchor="middle" font-family="Libre Caslon Text,Georgia,serif" font-weight="700" font-size="${n > 99 ? 22 : n > 9 ? 28 : 32}" fill="currentColor">${n}</text>
+  </svg></span>`;
+}
+
+/* ---- drag a stamp to a new place while arranging ---- */
+function dragStamp(btn){
+  const slot = btn.closest('.pp-slot'), grid = document.getElementById('ppStamps');
+  btn.addEventListener('contextmenu', e => e.preventDefault());
+  btn.addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    e.preventDefault();
+    try { btn.setPointerCapture(e.pointerId); } catch(_){}
+    const r0 = slot.getBoundingClientRect(), gx = e.clientX - r0.left, gy = e.clientY - r0.top;
+    let moved = false;
+    const move = ev => {
+      if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 4) return;
+      moved = true; slot.classList.add('dragging');
+      // which stamp is under the finger? move this one to its place
+      slot.style.visibility = 'hidden';
+      const under = document.elementFromPoint(ev.clientX, ev.clientY);
+      slot.style.visibility = '';
+      const target = under && under.closest('.pp-slot[data-slot]');
+      if (target && target !== slot && target.parentNode === grid){
+        const kids = [...grid.children], from = kids.indexOf(slot), to = kids.indexOf(target);
+        grid.insertBefore(slot, from < to ? target.nextSibling : target);
+      }
+      slot.style.transform = 'none';
+      const r = slot.getBoundingClientRect();
+      slot.style.transform = `translate(${ev.clientX - gx - r.left}px, ${ev.clientY - gy - r.top}px)`;
+    };
+    const up = () => {
+      btn.removeEventListener('pointermove', move); btn.removeEventListener('pointerup', up); btn.removeEventListener('pointercancel', up);
+      slot.classList.remove('dragging'); slot.style.transform = '';
+      if (!moved) return;
+      [...grid.querySelectorAll('.pp-slot[data-slot]')].forEach((el, i) => { const pl = planById(el.dataset.slot); if (pl) pl.order = i; });
+      save(); render();
+    };
+    btn.addEventListener('pointermove', move); btn.addEventListener('pointerup', up); btn.addEventListener('pointercancel', up);
   });
 }
 
@@ -3043,12 +3212,12 @@ document.getElementById('pxDelete').onclick = () => {
 
 // Plan opens the passport (from a visa page it goes back to the stamps); the app mark goes home
 document.getElementById('planBtn').onclick = () => {
-  stampArmed = null;
+  stampArmed = null; arranging = false;
   if (viewMode === 'plan'){ if (openPlanId){ openPlanId = null; render(); window.scrollTo(0, 0); } return; }
   switchView('plan');
 };
 document.getElementById('homeBtn').onclick = () => {
-  if (viewMode === 'plan'){ stampArmed = null; switchView('month'); }
+  if (viewMode === 'plan'){ stampArmed = null; arranging = false; switchView('month'); }
   else if (viewMode === 'year') switchView('month');
   else window.scrollTo({ top: 0, behavior: 'smooth' });
 };
